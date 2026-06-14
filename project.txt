@@ -1,0 +1,94 @@
+<table>
+ <tr>
+   <th>Names</th>
+   <th>Gender</th>
+   <th>Hobbies</th>
+ </tr>
+ <tr>
+   <td>Ebun</td>
+   <td>female</td>
+   <td>singing</td>
+ </tr>
+ <tr>
+   <td>Elizabeth</td>
+   <td>female</td>
+   <td>singing</td>
+ </tr>
+ <tr>
+   <td>Folawe</td>
+   <td>female</td>
+   <td>dancing</td>
+ </tr>
+ <tr>
+   <td>Dade</td>
+   <td>female</td>
+   <td>singing</td>
+ </tr>
+ <tr>
+   <td>Tofunmi</td>
+   <td>female</td>
+   <td>dancing</td>
+ </tr>
+ <tr>
+   <td>Adura</td>
+   <td>male</td>
+   <td>playing games</td>
+ </tr>
+ <tr>
+   <td>Ire</td>
+   <td>male</td>
+   <td>swimming</td>
+ </tr>
+ <tr>
+   <td>Bobola</td>
+   <td>male</td>
+   <td>swimming</td>
+ </tr>
+ <tr>
+   <td>Susan</td>
+   <td>female</td>
+   <td>playing games</td>
+ </tr>
+ <tr>
+   <td>Daniel</td>
+   <td>male</td>
+   <td>watching movies</td>
+ </tr>
+ <tr>
+   <td>Progress</td>
+   <td>male</td>
+   <td>watching movies</td>
+ </tr>
+ <tr>
+   <td>Joshua</td>
+   <td>male</td>
+   <td>swimming</td>
+ </tr>
+ <tr>
+   <td>Temi</td>
+   <td>male</td>
+   <td>watching movies</td>
+ </tr>
+ <tr>
+   <td>Smart</td>
+   <td>male</td>
+   <td>watching movies</td>
+ </tr>
+   <td>Dara</td>
+   <td>male</td>
+   <td>watching movies</td>
+ </tr>
+ <tr>
+   <td>Idera</td>
+   <td>female</td>
+   <td>dancing</td>
+ </tr>
+ <tr>
+   <td>Virtue</td>
+   <td>female</td>
+   <td>dancing</td>
+ </tr>
+</table>
+
+ 
+ 
