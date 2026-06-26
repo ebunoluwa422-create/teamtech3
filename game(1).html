@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alphabet Learning Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #87CEEB, #FFD700);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        #letter {
+            font-size: 120px;
+            color: red;
+            margin: 20px;
+            font-weight: bold;
+        }
+
+        .option {
+            font-size: 40px;
+            width: 100px;
+            height: 100px;
+            margin: 10px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            background-color: white;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            background-color: lightgreen;
+            transform: scale(1.1);
+        }
+
+        #message {
+            font-size: 32px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        #score {
+            font-size: 28px;
+            color: darkgreen;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🌟 Alphabet Learning Game 🌟</h1>
+
+<p>Click the matching letter!</p>
+
+<div id="letter">A</div>
+
+<div id="options"></div>
+
+<p id="message"></p>
+<p id="score">Score: 0</p>
+
+<script>
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+let score = 0;
+let correctLetter = "";
+
+function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+}
+
+function newQuestion() {
+    document.getElementById("message").textContent = "";
+
+    correctLetter =
+        alphabet[Math.floor(Math.random() * alphabet.length)];
+
+    document.getElementById("letter").textContent = correctLetter;
+
+    let options = [correctLetter];
+
+    while (options.length < 4) {
+        let randomLetter =
+            alphabet[Math.floor(Math.random() * alphabet.length)];
+
+        if (!options.includes(randomLetter)) {
+            options.push(randomLetter);
+        }
+    }
+
+    options = shuffle(options);
+
+    let html = "";
+
+    options.forEach(letter => {
+        html += `
+        <button class="option"
+            onclick="checkAnswer('${letter}')">
+            ${letter}
+        </button>`;
+    });
+
+    document.getElementById("options").innerHTML = html;
+}
+
+function checkAnswer(letter) {
+    if (letter === correctLetter) {
+        score++;
+        document.getElementById("message").textContent =
+            "🎉 Correct! Well Done!";
+        document.getElementById("message").style.color = "green";
+    } else {
+        document.getElementById("message").textContent =
+            "❌ Try Again!";
+        document.getElementById("message").style.color = "red";
+    }
+
+    document.getElementById("score").textContent =
+        "Score: " + score;
+
+    setTimeout(newQuestion, 1500);
+}
+
+newQuestion();
+</script>
+
+</body>
+</html>

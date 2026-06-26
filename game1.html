@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alphabet Balloon Pop</title>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(skyblue, white);
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        #target {
+            font-size: 40px;
+            font-weight: bold;
+            color: red;
+        }
+
+        #score {
+            font-size: 30px;
+            color: green;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 80px;
+            height: 100px;
+            border-radius: 50%;
+            background: pink;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            user-select: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🎈 Alphabet Balloon Pop 🎈</h1>
+
+<p>Pop the letter:</p>
+
+<div id="target">A</div>
+
+<div id="score">Score: 0</div>
+
+<script>
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+let targetLetter = "";
+let score = 0;
+
+function randomLetter() {
+    return letters[Math.floor(Math.random() * letters.length)];
+}
+
+function createBalloon(letter) {
+
+    const balloon = document.createElement("div");
+
+    balloon.className = "balloon";
+
+    balloon.innerHTML = letter;
+
+    balloon.style.left =
+        Math.random() * (window.innerWidth - 100) + "px";
+
+    balloon.style.top = window.innerHeight + "px";
+
+    document.body.appendChild(balloon);
+
+    let position = window.innerHeight;
+
+    const move = setInterval(() => {
+
+        position -= 2;
+
+        balloon.style.top = position + "px";
+
+        if(position < -120) {
+            balloon.remove();
+            clearInterval(move);
+        }
+
+    }, 20);
+
+    balloon.onclick = function() {
+
+        if(letter === targetLetter) {
+
+            score++;
+
+            document.getElementById("score").innerHTML =
+                "Score: " + score;
+
+            alert("🎉 Great Job!");
+
+            nextRound();
+
+        } else {
+
+            alert("❌ Try Again!");
+        }
+
+        balloon.remove();
+        clearInterval(move);
+    };
+}
+
+function nextRound() {
+
+    targetLetter = randomLetter();
+
+    document.getElementById("target").innerHTML =
+        targetLetter;
+
+    document.querySelectorAll(".balloon")
+        .forEach(balloon => balloon.remove());
+
+    createBalloons();
+}
+
+function createBalloons() {
+
+    let usedLetters = [targetLetter];
+
+    while(usedLetters.length < 6) {
+
+        let letter = randomLetter();
+
+        if(!usedLetters.includes(letter)) {
+            usedLetters.push(letter);
+        }
+    }
+
+    usedLetters.sort(() => Math.random() - 0.5);
+
+    usedLetters.forEach(letter => {
+        createBalloon(letter);
+    });
+}
+
+nextRound();
+
+</script>
+
+</body>
+</html>
